@@ -3,347 +3,725 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LLMs can construct powerful representations and streamline sample-efficient supervised learning</title>
+  <title>LRRL — LLMs can construct powerful representations and streamline sample-efficient supervised learning (NeurIPS 2026)</title>
+  <meta name="description" content="LLM Rubric Representation Learning (LRRL), published at NeurIPS 2026. Agentic global and local rubrics for sample-efficient supervised learning over complex heterogeneous data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
+<!-- ==================== TOP NAV ==================== -->
+<nav class="topbar" aria-label="Primary">
+  <div class="container topbar-inner">
+    <a href="#" class="brand">
+      <span class="brand-name">LRRL</span>
+      <span class="brand-venue">NeurIPS 2026</span>
+    </a>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#qualitative">Qualitative</a>
+      <a href="#citation">Cite</a>
+      <a href="assets/LLM-rubric-representation-learning.pdf" class="nav-pdf" target="_blank" rel="noopener">PDF</a>
+    </div>
+  </div>
+</nav>
+
 <!-- ==================== HERO ==================== -->
-<header class="hero">
+<header class="hero" id="overview">
   <div class="container">
-    <div class="site-logo">LLM Rubric Representation Learning (LRRL)</div>
-    <h1 class="title">LLMs can construct powerful representations<br>and streamline sample-efficient supervised learning</h1>
+    <div class="venue-pill">
+      <span class="venue-dot" aria-hidden="true"></span>
+      Published at NeurIPS 2026 &middot; 40th Conference on Neural Information Processing Systems
+    </div>
+
+    <h1 class="title">LLMs can construct powerful representations and streamline sample-efficient supervised learning</h1>
 
     <div class="authors">
-      <span class="author">
-        <a href="https://demireal.github.io" target="_blank">Ilker Demirel</a><sup>1</sup>
-      </span>
-      <span class="author">
-        <a href="https://clinicalml.org/author/lawrence-shi/" target="_blank">Lawrence Shi</a><sup>1</sup>
-      </span>
-      <span class="author">
-        <a href="https://zeshanmh.github.io" target="_blank">Zeshan Hussain</a><sup>1,2</sup>
-      </span>
-      <span class="author">
-        <a href="https://clinicalml.org/author/david-sontag/" target="_blank">David Sontag</a><sup>1</sup>
-      </span>
+      <a href="https://demireal.github.io" target="_blank" rel="noopener">Ilker Demirel<sup>1</sup></a>
+      <a href="https://clinicalml.org/author/lawrence-shi/" target="_blank" rel="noopener">Lawrence Shi<sup>1</sup></a>
+      <a href="https://zeshanmh.github.io" target="_blank" rel="noopener">Zeshan Hussain<sup>1,2</sup></a>
+      <a href="https://clinicalml.org/author/david-sontag/" target="_blank" rel="noopener">David Sontag<sup>1</sup></a>
     </div>
 
     <div class="affiliations">
-      <span><sup>1</sup> Massachusetts Institute of Technology</span>
-      <span><sup>2</sup> Brigham and Women's Hospital &amp; Harvard Medical School</span>
+      <span><sup>1</sup>Massachusetts Institute of Technology</span>
+      <span><sup>2</sup>Brigham and Women's Hospital &amp; Harvard Medical School</span>
     </div>
 
     <div class="action-buttons">
-      <a href="assets/LLM-rubric-representation-learning.pdf" class="btn btn-paper">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        Paper
+      <a href="assets/LLM-rubric-representation-learning.pdf" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Paper (PDF)
       </a>
-      <a href="https://arxiv.org/abs/2603.11679" class="btn btn-arxiv">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <a href="https://arxiv.org/abs/2603.11679" class="btn btn-secondary" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         arXiv
       </a>
-      <a href="https://github.com/demireal/LRRL" target="_blank" class="btn btn-code">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      <a href="https://github.com/demireal/LRRL" class="btn btn-secondary" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
         Code
       </a>
+      <a href="#citation" class="btn btn-ghost">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11h-4a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h3a1 1 0 0 1 1 1v6c0 2.667 -1.333 4.333 -4 5"/><path d="M19 11h-4a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h3a1 1 0 0 1 1 1v6c0 2.667 -1.333 4.333 -4 5"/></svg>
+        BibTeX
+      </a>
     </div>
+
+    <div class="abstract-card">
+      <p>
+        Supervised learning over complex, heterogeneous data is often bottlenecked by input representation design. We introduce <strong>rubric representation learning</strong>: an agentic pipeline in which an LLM inspects a small, diverse subset of text-serialized examples in-context to synthesize a <em>global rubric</em>—a programmatic specification that standardizes raw inputs for downstream models—alongside <em>local rubrics</em>, task-conditioned summaries generated per example. Across 15 clinical tasks in <a href="https://som-shahlab.github.io/ehrshot-website/" target="_blank" rel="noopener">EHRSHOT</a>, rubric representations substantially outperform count-feature models, naive LLM baselines, and a clinical foundation model pretrained on 2.57M patients, while unlocking auditable, low-cost, and tabular deployment.
+      </p>
+    </div>
+
+    <div class="stats-strip">
+      <div class="stat-item">
+        <div class="stat-value">+0.104</div>
+        <div class="stat-label">AUROC over CLMBR-T at <em>n</em>=10</div>
+        <div class="stat-sub">0.701 vs. 0.597 (15-task avg)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">0.772 / 0.459</div>
+        <div class="stat-label">Best AUROC / AUPRC at <em>n</em>=All</div>
+        <div class="stat-sub">Local-Rubric &amp; Global-Rubric</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">&Oscr;(1) LLM Cost</div>
+        <div class="stat-label">Deterministic CPU Deployment</div>
+        <div class="stat-sub">Auto parser &amp; XGBoost tabularization</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">4.7&ndash;7&times;</div>
+        <div class="stat-label">Shorter Input Representations</div>
+        <div class="stat-sub">5,980 &rarr; 853&ndash;1,283 mean tokens</div>
+      </div>
+    </div>
+
+    <figure class="figure-card hero-figure">
+      <img src="assets/images/fig_sweep_core.png" alt="Sample-efficiency curves averaged over 15 EHRSHOT tasks comparing Local-Rubric and Global-Rubric against CLMBR-T, NaiveText, Count-GBM, and zero-shot CoT baselines">
+      <figcaption>
+        <strong>Figure 1. Sample-efficiency across 15 EHRSHOT clinical prediction tasks.</strong> Macro-averaged AUROC and AUPRC swept over per-class training-set size <em>n</em> (with 95% bootstrap CIs). Rubric representations outperform naive text serialization (NaiveText), a clinical foundation model pretrained on 2.57M patients (CLMBR-T), Count-GBM, and zero-shot chain-of-thought prompting across all sample sizes.
+      </figcaption>
+    </figure>
   </div>
 </header>
 
 <!-- ==================== METHOD ==================== -->
 <section class="section" id="method">
   <div class="container">
-    <p class="lead-statement">
-      Our agentic pipeline uses LLMs to construct <em>rubrics</em> &mdash; structured specifications for automatically transforming raw, heterogeneous inputs into powerful representations for efficient downstream supervised learning.
-    </p>
-
-    <figure class="figure-full">
-      <img src="assets/images/fig_overall_1x2_core.png" alt="Average performance over 15 EHRSHOT tasks comparing rubric methods against baselines">
-      <figcaption>
-        <strong>Figure 1.</strong> Performance averaged over all 15 clinical prediction tasks in the <a href="https://som-shahlab.github.io/ehrshot-website/" target="_blank">EHRSHOT benchmark</a>. Rubric representations outperform naive text serialization (NaiveText), a clinical foundation model pretrained on 2.57M patients (CLMBR-T), and a count-feature gradient boosting machine (Count-GBM).
-      </figcaption>
-    </figure>
-
-    <!-- Pipeline Steps -->
-    <h3 class="subsection-title">Global Rubric Pipeline</h3>
-
-    <div class="pipeline">
-      <div class="pipeline-row">
-        <div class="pipeline-step step-red">
-          <div class="step-header">
-            <span class="step-label">A</span>
-            <span class="step-title">Diverse Cohort Selection</span>
-          </div>
-          <p>Label-stratified <em>k</em>-means clustering in embedding space selects 40 diverse, representative examples (20 per class) as medoids from the training set.</p>
-        </div>
-        <div class="pipeline-arrow">&rarr;</div>
-        <div class="pipeline-step step-teal">
-          <div class="step-header">
-            <span class="step-label">B</span>
-            <span class="step-title">Rubric Synthesis</span>
-          </div>
-          <p>An LLM agent analyzes the 40 medoid EHRs in-context and synthesizes a task-specific rubric &mdash; a structured template defining what evidence to extract.</p>
-        </div>
-        <div class="pipeline-arrow">&rarr;</div>
-        <div class="pipeline-step step-green">
-          <div class="step-header">
-            <span class="step-label">C</span>
-            <span class="step-title">Task-Specific Rubric</span>
-          </div>
-          <p>The output is a systematic rubric <strong>&Rscr;</strong> with sections like Demographics, CV Risk Factors, Comorbidities, Temporal Trends, and Alert Flags.</p>
-        </div>
-      </div>
-
-      <div class="pipeline-divider">
-        <span>Three ways to apply the rubric &darr;</span>
-      </div>
-
-      <div class="pipeline-row">
-        <div class="pipeline-step step-orange">
-          <div class="step-header">
-            <span class="step-label">D</span>
-            <span class="step-title">LLM Application</span>
-          </div>
-          <p>An LLM fills in every rubric field for each patient using only data from their EHR. High fidelity, but requires one LLM call per example.</p>
-        </div>
-        <div class="pipeline-arrow">&rarr;</div>
-        <div class="pipeline-step step-navy">
-          <div class="step-header">
-            <span class="step-label">E</span>
-            <span class="step-title">Parser Script</span>
-          </div>
-          <p>An LLM generates a deterministic Python parser that applies the rubric via string/regex matching &mdash; no LLM calls needed at inference time.</p>
-        </div>
-        <div class="pipeline-arrow">&rarr;</div>
-        <div class="pipeline-step step-brown">
-          <div class="step-header">
-            <span class="step-label">F</span>
-            <span class="step-title">Tabularization</span>
-          </div>
-          <p>An LLM generates a script converting rubric outputs into numeric feature vectors, enabling standard ML models like XGBoost.</p>
-        </div>
-      </div>
+    <div class="section-header">
+      <span class="eyebrow">Methodology</span>
+      <h2>Rubric Representation Learning</h2>
+      <p class="section-desc">
+        Given a naive text serialization <code>x<sup>text</sup> = s(x)</code>, an LLM constructs a task-aligned transformation <code>&Rscr;: x<sup>text</sup> &rarr; x<sup>rubric</sup></code> prior to downstream learning—decoupling evidence organization in language space from label calibration in lightweight classifiers.
+      </p>
     </div>
 
-    <!-- Rubric Synthesis Prompt -->
-    <h3 class="subsection-title">Full prompt for rubric synthesis (Panel B)</h3>
-    <div class="prompt-block">
-      <div class="prompt-header">
-        <span class="prompt-badge">Panel B</span>
-        Rubric Synthesis Prompt
-      </div>
-      <div class="prompt-body">
-        <p>You are a medical expert designing a structured rubric for a clinical prediction task.</p>
-        <p class="prompt-section">## Task</p>
-        <p>- Name: <span class="prompt-var">{task_name}</span><br>- Query: <span class="prompt-var">{task_query}</span></p>
-        <p class="prompt-section">## Context</p>
-        <p>You will be given <span class="prompt-var">{40}</span> labeled patient EHR examples (<span class="prompt-var">{20}</span> positive, <span class="prompt-var">{20}</span> negative). Another model will later use your rubric to transform new patient EHRs into structured summaries, which will then serve as input to a supervised classifier.</p>
-        <p class="prompt-section">## What You Must Do</p>
-        <p>Study the examples below. Combine what you observe in them with your medical knowledge to design a rubric template &mdash; a set of named fields that, when filled in for any patient, produce a structured summary optimized for this prediction task.</p>
-        <p>The rubric should:</p>
-        <ol>
-          <li><strong>Be data-driven and discriminative.</strong> Identify which features, patterns, and interactions actually separate the positive and negative cases.</li>
-          <li><strong>Be structured and consistent.</strong> Every rubricified output must follow the same field names and order.</li>
-          <li><strong>Extract facts only.</strong> The evaluator filling in the rubric must NOT make predictions, assign risk levels, or draw conclusions.</li>
-          <li><strong>Be concise.</strong> Focus on extracting information relevant to the task, not reproducing the entire EHR.</li>
-        </ol>
-        <p class="prompt-section">## Examples</p>
-        <p><span class="prompt-var">{Positive and negative EHR serializations}</span></p>
-        <p class="prompt-section">## Output</p>
-        <p>Output ONLY the rubric template itself &mdash; the instructions another model will follow to transform a patient EHR. No preamble, no explanation. The template must be self-contained and directly usable.</p>
-      </div>
+    <!-- Two Rubric Families -->
+    <div class="two-col">
+      <article class="family-card family-global">
+        <div class="family-head">
+          <span class="family-dot"></span>
+          <h3>Global Rubrics</h3>
+          <span class="family-tag">Shared Schema &middot; Auditable</span>
+        </div>
+        <p>
+          A single task-level specification synthesized once from 40 diverse medoids (20 positive, 20 negative) and applied uniformly to every example.
+        </p>
+        <ul class="variant-list">
+          <li><strong>Global-Rubric</strong> &mdash; LLM fills the template per example; leads overall AUPRC at <em>n</em>=All (0.459).</li>
+          <li><strong>Global-Rubric-Auto</strong> &mdash; LLM writes a deterministic Python/regex parser; zero LLM calls at inference.</li>
+          <li><strong>Global-Rubric-Tabular</strong> &mdash; Converts rubric fields into tabular features for XGBoost; #1 on lab tasks (0.804 AUROC).</li>
+          <li><strong>Global-Rubric-Blind</strong> &mdash; Synthesized from task description alone without seeing data (ablation).</li>
+        </ul>
+      </article>
+
+      <article class="family-card family-local">
+        <div class="family-head">
+          <span class="family-dot"></span>
+          <h3>Local Rubrics</h3>
+          <span class="family-tag">Per-Example &middot; Strong Prior</span>
+        </div>
+        <p>
+          Task-conditioned structured summaries generated independently for each patient, leveraging LLM world knowledge as an inductive bias when labels are scarce.
+        </p>
+        <ul class="variant-list">
+          <li><strong>Local-Rubric</strong> &mdash; Extracts evidence and clinical risk reasoning across 5 structured sections; strongest at <em>n</em>=10 (0.701 AUROC).</li>
+          <li><strong>Local-Rubric-NoInterp</strong> &mdash; Strips explicit interpretive/risk language while retaining facts and missingness cues.</li>
+          <li><strong>Local-Rubric-Basic</strong> &mdash; Extracts task-relevant facts only, without weighing evidence or assessing risk.</li>
+        </ul>
+      </article>
     </div>
 
-    <!-- Rubric Types -->
-    <h3 class="subsection-title">Two Types of Rubrics</h3>
+    <!-- Streamlined Global Rubric Pipeline -->
+    <div class="block-heading">
+      <h3>Agentic Global-Rubric Pipeline</h3>
+      <span class="block-note">Synthesize once from 40 examples, then deploy via LLM, deterministic parser, or tabular ML</span>
+    </div>
 
-    <div class="rubric-types">
-      <div class="rubric-type-card">
-        <h4>Global Rubrics</h4>
-        <p>A <strong>single shared rubric</strong> is synthesized from a small subset of examples and applied uniformly to all inputs.</p>
-        <ul>
-          <li>Fixed schema &mdash; easy to audit and reproduce</li>
-          <li>Can be applied via deterministic parser scripts (zero LLM cost at inference)</li>
-          <li>Convertible to tabular features for standard ML</li>
-        </ul>
+    <div class="pipeline-wrap">
+      <div class="pipeline-stage">
+        <div class="stage-label">Stage 1 &middot; Rubric Synthesis (One-Time)</div>
+        <div class="stage-grid">
+          <div class="step-card">
+            <div class="step-top"><span class="step-badge">A</span><strong>Diverse Cohort Selection</strong></div>
+            <p>Label-stratified <em>k</em>-means clustering in embedding space picks 40 representative medoids (20 positive, 20 negative).</p>
+          </div>
+          <div class="step-arrow" aria-hidden="true">&rarr;</div>
+          <div class="step-card">
+            <div class="step-top"><span class="step-badge">B</span><strong>In-Context Synthesis</strong></div>
+            <p>GPT5-Mini inspects the 40 medoids in-context to identify discriminative signals and extraction rules.</p>
+          </div>
+          <div class="step-arrow" aria-hidden="true">&rarr;</div>
+          <div class="step-card step-accent">
+            <div class="step-top"><span class="step-badge">C</span><strong>Task-Specific Rubric &Rscr;</strong></div>
+            <p>Outputs a self-contained, auditable schema (demographics, vitals, trends, comorbidities, missingness rules).</p>
+          </div>
+        </div>
       </div>
-      <div class="rubric-type-card">
-        <h4>Local Rubrics</h4>
-        <p>A <strong>task-conditioned summary</strong> is generated per example by the LLM, producing structured sections like Patient Snapshot, Risk Factors, and Protective Factors.</p>
-        <ul>
-          <li>More flexible, potentially higher fidelity</li>
-          <li>Captures patient-specific nuances</li>
-          <li>Requires an LLM call per example</li>
-        </ul>
+
+      <div class="stage-connector" aria-hidden="true">
+        <span>Three deployment paths &darr;</span>
+      </div>
+
+      <div class="pipeline-stage">
+        <div class="stage-label">Stage 2 &middot; Rubric Application &amp; Downstream Modeling</div>
+        <div class="stage-grid stage-grid-deploy">
+          <div class="step-card">
+            <div class="step-top"><span class="step-badge badge-muted">D</span><strong>LLM Application</strong></div>
+            <p><code>Global-Rubric</code>: GPT5-Mini populates &Rscr; per example &rarr; frozen text embeddings + L2 logistic regression.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-top"><span class="step-badge badge-muted">E</span><strong>Parser Script (&Oscr;(1) LLM)</strong></div>
+            <p><code>Global-Rubric-Auto</code>: GPT-5.2 writes a deterministic Python/regex parser from 40 paired examples; runs on CPU.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-top"><span class="step-badge badge-muted">F</span><strong>Tabularization (XGBoost)</strong></div>
+            <p><code>Global-Rubric-Tabular</code>: GPT-5.2 generates a featurizer mapping rubric text to ~200&ndash;250 numeric/binary features.</p>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- Representation Comparison -->
-    <h3 class="subsection-title">Representation Comparison</h3>
-    <p class="comparison-intro">The rubric transforms a raw, noisy text serialization into a structured, evidence-organized representation:</p>
+    <div class="block-heading">
+      <h3>From Raw Serialization to Structured Rubrics</h3>
+      <span class="block-note">Synthetic EHR representation examples (Figure 2 in paper)</span>
+    </div>
 
-    <div class="representation-comparison">
-      <div class="repr-card repr-naive">
-        <div class="repr-header">Naive Text Serialization</div>
+    <div class="repr-grid">
+      <div class="repr-card">
+        <div class="repr-head repr-head-naive">Naive Text Representation</div>
         <div class="repr-body">
-          <p class="repr-section"><strong>## Patient Demographics</strong></p>
-          <p>- Patient age: 78, FEMALE [...]</p>
-          <p class="repr-section"><strong>### Inpatient Visit</strong> (14 days to pred. time)</p>
-          <p><strong>Conditions:</strong> Acute posthemorrhagic anemia [...]</p>
-          <p><strong>Medications:</strong> furosemide 20 MG [...]</p>
-          <p class="repr-section"><strong>### ER Visit</strong> (87 days before)</p>
-          <p><strong>Conditions:</strong> Benign essential hypertension [...]</p>
-          <p><strong>Medications:</strong> ondansetron, nitroglycerin [...]</p>
+          <div class="repr-h"># Patient Demographics</div>
+          <div>- Patient age: 78, Female [...]</div>
+          <div class="repr-h"># Detailed Past Medical Visits</div>
+          <div class="repr-sub">## Inpatient Visit (14 days to pred. time)</div>
+          <div><strong>Conditions:</strong> Acute posthemorrhagic anemia; venous pH: 7.25, 7.31 [...]</div>
+          <div><strong>Medications:</strong> furosemide 20 MG Oral Tablet [...]</div>
+          <div><strong>Procedures:</strong> Chest x-ray; ECG report [...]</div>
+          <div class="repr-sub">## ER Visit (87 days before)</div>
+          <div><strong>Conditions:</strong> Benign essential hypertension; Chest pain [...]</div>
         </div>
       </div>
 
-      <div class="repr-card repr-local">
-        <div class="repr-header">Local Rubric Text Serialization</div>
+      <div class="repr-card">
+        <div class="repr-head repr-head-local">Local Rubric Representation</div>
         <div class="repr-body">
-          <p class="repr-section"><strong>1. Patient Snapshot</strong></p>
-          <p>27 yo hispanic male. Recurrent cardiology visits [...]</p>
-          <p class="repr-section"><strong>2. Main Risk Factors</strong></p>
-          <p>- Congenital coronary artery anomaly [...]</p>
-          <p>- Tobacco exposure (smokeless) [...]</p>
-          <p class="repr-section"><strong>3. Protective Factors</strong></p>
-          <p>- Young age (27), Normal BMI (21-22) [...]</p>
-          <p class="repr-section"><strong>6. Overall Risk Impression</strong></p>
-          <p>Elevated risk of acute MI [...]</p>
+          <div class="repr-h">1. Patient Snapshot</div>
+          <div>- 27 yo hispanic male. Recurrent cardiology visits for congenital anomaly of coronary artery [...]</div>
+          <div class="repr-h">2. Main Risk Factors</div>
+          <div>- Congenital coronary artery anomaly (established structural predisposition to myocardial ischemia/infarction).</div>
+          <div>- Tobacco exposure (smokeless tobacco) [...]</div>
+          <div class="repr-h">3. Protective Factors</div>
+          <div>- Young age (27) &mdash; lower baseline atherosclerotic burden.</div>
+          <div>- Normal BMI (21&ndash;22); no diabetes or renal impairment [...]</div>
         </div>
       </div>
 
-      <div class="repr-card repr-global">
-        <div class="repr-header">Global Rubric Text Serialization</div>
+      <div class="repr-card">
+        <div class="repr-head repr-head-global">Global Rubric Representation</div>
         <div class="repr-body">
-          <p class="repr-section"><strong>&sect;3. Demographics</strong></p>
-          <p>55 | FEMALE | [...]</p>
-          <p class="repr-section"><strong>&sect;6. Recent Cardiac Symptoms</strong> (last 365d)</p>
-          <p>- Chest pain/angina: No</p>
-          <p>- Dyspnea: Yes [...]</p>
-          <p class="repr-section"><strong>&sect;12. Other Relevant Labs</strong></p>
-          <p>- Creatinine: 1.12 (2023-12-02)</p>
-          <p>- eGFR: No data [...]</p>
-          <p class="repr-section"><strong>&sect;17. Known Risk Factors</strong></p>
-          <p>- Diabetes: No, Hyperlipidemia: Yes</p>
-          <p>- Family hx of premature CAD: Unknown [...]</p>
+          <div class="repr-h">3. Demographics</div>
+          <div>- 55 | Female | [...]</div>
+          <div class="repr-h">6. Recent Cardiac Symptoms (365d)</div>
+          <div>- Chest pain/angina: No</div>
+          <div>- Dyspnea: Yes (date unknown) [...]</div>
+          <div class="repr-h">12. Other Relevant Labs</div>
+          <div>- Creatinine: 1.12 (2023-12-02)</div>
+          <div>- eGFR: No data [...]</div>
+          <div class="repr-h">17. Known Risk Factors</div>
+          <div>- Diabetes: No; Family hx premature CAD: Unknown [...]</div>
+          <div class="repr-h">20. Non-cardiac Serious Illness</div>
+          <div>- Active malignancy: No [...]</div>
         </div>
       </div>
     </div>
+
+    <!-- Collapsible Prompts Drawer (keeps page streamlined) -->
+    <details class="prompt-drawer">
+      <summary>
+        <span class="drawer-title">Inspect Core Prompts (Global Synthesis &amp; Local Rubric Ablations)</span>
+        <span class="drawer-hint">Expand</span>
+      </summary>
+      <div class="drawer-content">
+        <div class="sub-tabs" role="tablist" aria-label="Prompt templates">
+          <button class="sub-tab active" data-prompt-tab="global-prompt" role="tab" aria-selected="true">Global Synthesis (Panel B)</button>
+          <button class="sub-tab" data-prompt-tab="local-prompt" role="tab" aria-selected="false">Local Rubric &amp; Ablations (Fig. 4)</button>
+        </div>
+
+        <div class="prompt-panel active" id="global-prompt">
+          <pre class="code-box">You are a medical expert designing a structured rubric for a clinical prediction task.
+
+## Task
+- Name: <span class="var">{task_name}</span>
+- Query: <span class="var">{task_query}</span>
+
+## Context
+You will be given <span class="var">{40}</span> labeled patient EHR examples (<span class="var">{20}</span> positive, <span class="var">{20}</span> negative). Another model will later use your rubric to transform new patient EHRs into structured summaries, which will then serve as input to a supervised classifier.
+
+## What You Must Do
+Study the examples below. Combine what you observe in them with your medical knowledge to design a rubric template -- a set of named fields that, when filled in for any patient, produce a structured summary optimized for this prediction task.
+
+The rubric should:
+1. Be data-driven and discriminative. Identify features, patterns, and interactions separating positive and negative cases without overfitting to these 40 cases.
+2. Be structured and consistent. Fixed field names and order; specify extraction format and missing-value rules.
+3. Extract facts only. Do NOT make predictions, assign risk levels, or draw conclusions.
+4. Be concise. Focus on task-relevant evidence rather than reproducing the entire EHR.
+
+## Examples
+<span class="var">{20 positive + 20 negative NaiveText EHR serializations}</span>
+
+## Output
+Output ONLY the self-contained rubric template. No preamble, no explanation.</pre>
+        </div>
+
+        <div class="prompt-panel" id="local-prompt">
+          <div class="prompt-trio">
+            <div class="mini-prompt">
+              <div class="mini-prompt-title">Local-Rubric</div>
+              <p>Read the EHR and write a reasoning trace that characterizes the patient's risk profile for <code>{task_query}</code> using 5 exact sections: (1) Patient snapshot, (2) Main risk factors, (3) Protective factors, (4) What's unknown and can swing the risk, (5) Weighing and aggregating the evidence.</p>
+            </div>
+            <div class="mini-prompt">
+              <div class="mini-prompt-title">Local-Rubric-NoInterp</div>
+              <p>Start from the <code>Local-Rubric</code> summary and produce a minimally edited version that removes interpretive words (e.g., <em>"suggests"</em>), predictions, and risk assessments while keeping all factual evidence and missingness pointers unchanged.</p>
+            </div>
+            <div class="mini-prompt">
+              <div class="mini-prompt-title">Local-Rubric-Basic</div>
+              <p>Read the raw EHR and list only factual evidence relevant to <code>{task_query}</code>. Do not interpret, weigh evidence, assess risk, or use language like <em>"suggests"</em>, <em>"increases risk"</em>, or <em>"protective"</em>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
   </div>
 </section>
 
-<!-- ==================== DETAILED RESULTS ==================== -->
+<!-- ==================== RESULTS ==================== -->
 <section class="section section-alt" id="results">
   <div class="container">
-    <h2>Results</h2>
-
-    <p class="section-subtitle">
-      We evaluate on the <strong>EHRSHOT benchmark</strong>: 15 clinical prediction tasks across 4 categories with 6,739 patients. Rubric methods are compared against count-feature models, naive text embeddings, zero-shot chain-of-thought prompting, and CLMBR-T, a clinical foundation model pretrained on 2.57M patients.
-    </p>
-
-    <!-- Summary Table -->
-    <h3 class="subsection-title">Overall Performance (15-task average)</h3>
-    <div class="table-wrapper">
-      <table class="results-table">
-        <thead>
-          <tr>
-            <th>Method</th>
-            <th>AUROC (n=40)</th>
-            <th>AUPRC (n=40)</th>
-            <th>AUROC (n=All)</th>
-            <th>AUPRC (n=All)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="row-best">
-            <td>Local-Rubric</td>
-            <td><strong>0.717</strong></td>
-            <td><strong>0.406</strong></td>
-            <td><strong>0.772</strong></td>
-            <td>0.452</td>
-          </tr>
-          <tr class="row-best">
-            <td>Global-Rubric</td>
-            <td>0.700</td>
-            <td>0.400</td>
-            <td>0.763</td>
-            <td><strong>0.459</strong></td>
-          </tr>
-          <tr>
-            <td>Global-Rubric-Auto</td>
-            <td>0.690</td>
-            <td>0.382</td>
-            <td>0.751</td>
-            <td>0.445</td>
-          </tr>
-          <tr>
-            <td>CLMBR-T <span class="method-note">(pretrained on 2.57M patients)</span></td>
-            <td>0.657</td>
-            <td>0.356</td>
-            <td>0.727</td>
-            <td>0.432</td>
-          </tr>
-          <tr>
-            <td>NaiveText</td>
-            <td>0.638</td>
-            <td>0.343</td>
-            <td>0.699</td>
-            <td>0.391</td>
-          </tr>
-          <tr>
-            <td>Count-GBM</td>
-            <td>0.608</td>
-            <td>0.311</td>
-            <td>0.679</td>
-            <td>0.387</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="section-header">
+      <span class="eyebrow">Empirical Findings</span>
+      <h2>Results Across Benchmarks</h2>
+      <p class="section-desc">
+        Evaluated across 15 binary clinical prediction tasks in <strong>EHRSHOT</strong> (6,739 Stanford Medicine patients; Qwen3-Embedding-8B default backbone, plus 3 additional embedding models) and validated beyond healthcare on <strong>EMSCAD</strong> online recruitment fraud detection.
+      </p>
     </div>
 
-    <!-- Task Group Figure -->
-    <h3 class="subsection-title">Performance by Task Category</h3>
-    <figure class="figure-full">
-      <img src="assets/images/fig_2x5.png" alt="Performance breakdown by task category: operational outcomes, new diagnoses, lab results, and chest X-ray findings">
-      <figcaption>
-        <strong>Figure 2.</strong> Average performance by task group. Rubric methods show the largest gains on new diagnosis prediction and lab result anticipation tasks, while operational outcome tasks remain slightly stronger for CLMBR-T.
-      </figcaption>
-    </figure>
+    <!-- 3 Concise Takeaways -->
+    <div class="findings-grid">
+      <div class="finding-card">
+        <h4>1. Pretrained knowledge drives small-<em>n</em> efficiency</h4>
+        <p>At <em>n</em>=10 per class, <strong>Local-Rubric</strong> achieves 0.701 AUROC (0.382 AUPRC), beating CLMBR-T by +0.104 AUROC. Ablating interpretive language (<code>NoInterp</code>, <code>Basic</code>) shows LLM clinical reasoning supplies a valuable inductive bias when labels are scarce.</p>
+      </div>
+      <div class="finding-card">
+        <h4>2. Standardization matches at scale &amp; cuts cost</h4>
+        <p>By <em>n</em>=All, <strong>Global-Rubric</strong> closes the gap and leads overall AUPRC (0.459). <strong>Global-Rubric-Auto</strong> retains nearly all performance at &Oscr;(1) LLM cost, while <strong>Global-Rubric-Tabular</strong> leads all methods on lab tasks (0.804 AUROC / 0.783 AUPRC).</p>
+      </div>
+      <div class="finding-card">
+        <h4>3. Robust across backbones &amp; domains</h4>
+        <p>Rubric gains persist across 4 embedding backbones (Qwen3-8B, Llama-3-8B, Mistral-7B, text-embedding-3-large) and transfer outside medicine: on <strong>EMSCAD</strong> fraud detection, <code>Global-Rubric-Tabular</code> reaches 0.974 AUROC / 0.841 AUPRC vs. 0.934 / 0.616 for expert rules.</p>
+      </div>
+    </div>
 
-    <!-- Per-task details (expandable) -->
-    <h3 class="subsection-title">Per-Task Breakdown</h3>
-    <div class="figure-grid">
-      <figure class="figure-half">
-        <img src="assets/images/fig_auroc_3x5.png" alt="AUROC for each of the 15 EHRSHOT tasks">
-        <figcaption><strong>Figure 3.</strong> AUROC per task (full training data).</figcaption>
-      </figure>
-      <figure class="figure-half">
-        <img src="assets/images/fig_auprc_3x5.png" alt="AUPRC for each of the 15 EHRSHOT tasks">
-        <figcaption><strong>Figure 4.</strong> AUPRC per task (full training data).</figcaption>
-      </figure>
+    <!-- Interactive Figure Switcher -->
+    <div class="viewer-shell">
+      <div class="viewer-toolbar">
+        <div class="tab-group" role="tablist" aria-label="Result figures">
+          <button class="tab-btn active" data-fig-tab="fig-all" role="tab" aria-selected="true">All 10 Methods</button>
+          <button class="tab-btn" data-fig-tab="fig-groups" role="tab" aria-selected="false">By Task Category</button>
+          <button class="tab-btn" data-fig-tab="fig-pertask-all" role="tab" aria-selected="false">Per-Task (<em>n</em>=All)</button>
+          <button class="tab-btn" data-fig-tab="fig-pertask-10" role="tab" aria-selected="false">Per-Task (<em>n</em>=10)</button>
+        </div>
+        <label class="ci-toggle" id="ci-toggle-wrap">
+          <input type="checkbox" id="ci-checkbox">
+          <span>Show 95% CI bands</span>
+        </label>
+      </div>
+
+      <div class="fig-panel active" id="fig-all">
+        <figure class="figure-card figure-flat">
+          <img id="sweep-all-img" src="assets/images/fig_sweep_no_ci.png" alt="Average AUROC and AUPRC over all 15 EHRSHOT tasks across all 10 methods and sample sizes">
+          <figcaption>
+            <strong>Figure 2 (Paper Fig. 5). All rubric variants and ablations.</strong> Macro-averaged performance across 15 EHRSHOT tasks from <em>n</em>=10 to <em>n</em>=All. Local ablations separate the effect of LLM interpretation at small <em>n</em>, while global variants confirm that deterministic parsers and tabular features preserve most gains at scale.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="fig-panel" id="fig-groups">
+        <figure class="figure-card figure-flat">
+          <img src="assets/images/fig_sweep_buckets_no_ci.png" alt="Average performance by task group: Operational Outcomes, New Diagnoses, Anticipating Labs, and Chest X-ray">
+          <figcaption>
+            <strong>Figure 3 (Paper Fig. 6). Performance by EHRSHOT task category.</strong> Rubrics deliver the largest gains on <em>Anticipating Labs</em> (where Global-Rubric-Tabular is #1 overall) and <em>New Diagnoses</em> (up to 1.5&ndash;2&times; baseline AUPRC at small <em>n</em>). CLMBR-T retains an edge on <em>Operational Outcomes</em> at <em>n</em>=All due to next-code pretraining alignment, while rubrics still overtake it at <em>n</em>=10.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="fig-panel" id="fig-pertask-all">
+        <div class="figure-pair">
+          <figure class="figure-card figure-flat">
+            <img src="assets/images/fig_bar_per_task_auroc_nAll.png" alt="Per-task AUROC across all 15 EHRSHOT tasks at n=All" loading="lazy">
+            <figcaption><strong>Per-task AUROC (<em>n</em>=All).</strong> 95% bootstrap confidence intervals.</figcaption>
+          </figure>
+          <figure class="figure-card figure-flat">
+            <img src="assets/images/fig_bar_per_task_auprc_nAll.png" alt="Per-task AUPRC across all 15 EHRSHOT tasks at n=All" loading="lazy">
+            <figcaption><strong>Per-task AUPRC (<em>n</em>=All).</strong> 95% bootstrap confidence intervals.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="fig-panel" id="fig-pertask-10">
+        <div class="figure-pair">
+          <figure class="figure-card figure-flat">
+            <img src="assets/images/fig_bar_per_task_auroc_n10.png" alt="Per-task AUROC across all 15 EHRSHOT tasks at n=10" loading="lazy">
+            <figcaption><strong>Per-task AUROC (<em>n</em>=10 per class).</strong> 95% bootstrap confidence intervals.</figcaption>
+          </figure>
+          <figure class="figure-card figure-flat">
+            <img src="assets/images/fig_bar_per_task_auprc_n10.png" alt="Per-task AUPRC across all 15 EHRSHOT tasks at n=10" loading="lazy">
+            <figcaption><strong>Per-task AUPRC (<em>n</em>=10 per class).</strong> 95% bootstrap confidence intervals.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Quantitative Tables -->
+    <div class="block-heading">
+      <h3>Numerical Summary</h3>
+      <div class="tab-group tab-group-sm" role="tablist" aria-label="Result tables">
+        <button class="tab-btn active" data-table-tab="tbl-overall" role="tab" aria-selected="true">EHRSHOT Overall</button>
+        <button class="tab-btn" data-table-tab="tbl-groups" role="tab" aria-selected="false">By Category (<em>n</em>=All)</button>
+        <button class="tab-btn" data-table-tab="tbl-emscad" role="tab" aria-selected="false">EMSCAD Fraud (Non-Medical)</button>
+      </div>
+    </div>
+
+    <div class="table-panel active" id="tbl-overall">
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Inference LLM Cost</th>
+              <th class="num">AUROC (<em>n</em>=10)</th>
+              <th class="num">AUPRC (<em>n</em>=10)</th>
+              <th class="num">AUROC (<em>n</em>=All)</th>
+              <th class="num">AUPRC (<em>n</em>=All)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="6">Zero-Shot Chain-of-Thought Baselines (<em>n</em>=0)</td></tr>
+            <tr>
+              <td>Qwen3-8B-Zeroshot</td>
+              <td><span class="cost-pill">10 samples / ex</span></td>
+              <td class="num">0.610</td>
+              <td class="num">0.316</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+            </tr>
+            <tr>
+              <td>GPT5-Mini-Zeroshot</td>
+              <td><span class="cost-pill">10 samples / ex</span></td>
+              <td class="num">0.644</td>
+              <td class="num">0.348</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+            </tr>
+
+            <tr class="group-row"><td colspan="6">Supervised Baselines</td></tr>
+            <tr>
+              <td>Count-GBM <span class="method-sub">(LightGBM)</span></td>
+              <td><span class="cost-pill cost-free">None</span></td>
+              <td class="num">0.594</td>
+              <td class="num">0.298</td>
+              <td class="num">0.685</td>
+              <td class="num">0.371</td>
+            </tr>
+            <tr>
+              <td>NaiveText <span class="method-sub">(Qwen3-Emb-8B + LR)</span></td>
+              <td><span class="cost-pill cost-free">None</span></td>
+              <td class="num">0.609</td>
+              <td class="num">0.306</td>
+              <td class="num">0.699</td>
+              <td class="num">0.391</td>
+            </tr>
+            <tr>
+              <td>CLMBR-T <span class="method-sub">(pretrained on 2.57M patients)</span></td>
+              <td><span class="cost-pill cost-free">None</span></td>
+              <td class="num">0.597</td>
+              <td class="num">0.315</td>
+              <td class="num">0.725</td>
+              <td class="num">0.430</td>
+            </tr>
+
+            <tr class="group-row"><td colspan="6">Local Rubrics (Ours)</td></tr>
+            <tr class="row-highlight">
+              <td><span class="dot-local"></span>Local-Rubric</td>
+              <td><span class="cost-pill">&Oscr;(<em>N</em>) calls</span></td>
+              <td class="num best">0.701</td>
+              <td class="num best">0.382</td>
+              <td class="num best">0.772</td>
+              <td class="num">0.452</td>
+            </tr>
+            <tr>
+              <td><span class="dot-local"></span>Local-Rubric-NoInterp</td>
+              <td><span class="cost-pill">&Oscr;(<em>N</em>) calls</span></td>
+              <td class="num">0.687</td>
+              <td class="num">0.371</td>
+              <td class="num">0.770</td>
+              <td class="num">0.451</td>
+            </tr>
+            <tr>
+              <td><span class="dot-local"></span>Local-Rubric-Basic</td>
+              <td><span class="cost-pill">&Oscr;(<em>N</em>) calls</span></td>
+              <td class="num">0.662</td>
+              <td class="num">0.345</td>
+              <td class="num">0.737</td>
+              <td class="num">0.431</td>
+            </tr>
+
+            <tr class="group-row"><td colspan="6">Global Rubrics (Ours)</td></tr>
+            <tr class="row-highlight">
+              <td><span class="dot-global"></span>Global-Rubric</td>
+              <td><span class="cost-pill">&Oscr;(<em>N</em>) calls</span></td>
+              <td class="num">0.649</td>
+              <td class="num">0.345</td>
+              <td class="num">0.763</td>
+              <td class="num best">0.459</td>
+            </tr>
+            <tr>
+              <td><span class="dot-global"></span>Global-Rubric-Auto <span class="method-sub">(deterministic parser)</span></td>
+              <td><span class="cost-pill cost-free">&Oscr;(1) &middot; CPU</span></td>
+              <td class="num">0.652</td>
+              <td class="num">0.341</td>
+              <td class="num">0.756</td>
+              <td class="num">0.437</td>
+            </tr>
+            <tr>
+              <td><span class="dot-global"></span>Global-Rubric-Tabular <span class="method-sub">(XGBoost)</span></td>
+              <td><span class="cost-pill cost-free">&Oscr;(1) &middot; CPU</span></td>
+              <td class="num">0.616</td>
+              <td class="num">0.303</td>
+              <td class="num">0.752</td>
+              <td class="num">0.445</td>
+            </tr>
+            <tr>
+              <td><span class="dot-global"></span>Global-Rubric-Blind <span class="method-sub">(no cohort data)</span></td>
+              <td><span class="cost-pill">&Oscr;(<em>N</em>) calls</span></td>
+              <td class="num">0.632</td>
+              <td class="num">0.333</td>
+              <td class="num">0.751</td>
+              <td class="num">0.428</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-footnote">
+        Table 2 in paper (Qwen3-Embedding-8B backbone). Evaluated on the full unsubsampled EHRSHOT benchmark without per-example LLM calls, <strong>Global-Rubric-Tabular</strong> reaches <strong>0.770</strong> mean AUROC (0.823 on Labs; Appendix C.3).
+      </p>
+    </div>
+
+    <div class="table-panel" id="tbl-groups">
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Method (<em>n</em>=All)</th>
+              <th class="num">Oper. (3)<br><span class="th-sub">AUROC / AUPRC</span></th>
+              <th class="num">New Dx (6)<br><span class="th-sub">AUROC / AUPRC</span></th>
+              <th class="num">Labs (5)<br><span class="th-sub">AUROC / AUPRC</span></th>
+              <th class="num">CXR (1)<br><span class="th-sub">AUROC / AUPRC</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Count-GBM</td>
+              <td class="num">0.740 / 0.274</td>
+              <td class="num">0.755 / 0.218</td>
+              <td class="num">0.583 / 0.570</td>
+              <td class="num">0.609 / 0.582</td>
+            </tr>
+            <tr>
+              <td>CLMBR-T</td>
+              <td class="num best">0.818 / 0.425</td>
+              <td class="num">0.697 / 0.170</td>
+              <td class="num">0.727 / 0.713</td>
+              <td class="num">0.609 / 0.600</td>
+            </tr>
+            <tr>
+              <td>NaiveText</td>
+              <td class="num">0.775 / 0.315</td>
+              <td class="num">0.709 / 0.179</td>
+              <td class="num">0.657 / 0.649</td>
+              <td class="num best">0.616 / 0.609</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><span class="dot-local"></span>Local-Rubric</td>
+              <td class="num">0.802 / 0.341</td>
+              <td class="num">0.770 / 0.223</td>
+              <td class="num">0.789 / 0.762</td>
+              <td class="num">0.606 / 0.605</td>
+            </tr>
+            <tr>
+              <td><span class="dot-local"></span>Local-Rubric-NoInterp</td>
+              <td class="num">0.797 / 0.345</td>
+              <td class="num best">0.776 / 0.227</td>
+              <td class="num">0.780 / 0.758</td>
+              <td class="num">0.596 / 0.581</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><span class="dot-global"></span>Global-Rubric</td>
+              <td class="num">0.786 / 0.339</td>
+              <td class="num">0.756 / <strong class="best-inline">0.236</strong></td>
+              <td class="num">0.791 / 0.773</td>
+              <td class="num">0.594 / 0.582</td>
+            </tr>
+            <tr>
+              <td><span class="dot-global"></span>Global-Rubric-Auto</td>
+              <td class="num">0.790 / 0.343</td>
+              <td class="num">0.752 / 0.195</td>
+              <td class="num">0.776 / 0.760</td>
+              <td class="num">0.575 / 0.557</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><span class="dot-global"></span>Global-Rubric-Tabular</td>
+              <td class="num">0.766 / 0.329</td>
+              <td class="num">0.737 / 0.208</td>
+              <td class="num best">0.804 / 0.783</td>
+              <td class="num">0.540 / 0.527</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-footnote">
+        Category averages across Operational Outcomes (3), New Diagnoses (6), Anticipating Lab Results (5), and Chest X-ray Findings (1).
+      </p>
+    </div>
+
+    <div class="table-panel" id="tbl-emscad">
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Features (XGBoost on EMSCAD)</th>
+              <th class="num"># Features</th>
+              <th class="num"><em>n</em>=400<br><span class="th-sub">AUROC / AUPRC</span></th>
+              <th class="num"><em>n</em>=1,000<br><span class="th-sub">AUROC / AUPRC</span></th>
+              <th class="num"><em>n</em>=All<br><span class="th-sub">AUROC / AUPRC</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Hand-Engineered Expert Ruleset <span class="method-sub">(Vidros et al.)</span></td>
+              <td class="num">19</td>
+              <td class="num">0.896 / 0.355</td>
+              <td class="num">0.920 / 0.459</td>
+              <td class="num">0.934 / 0.616</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><span class="dot-global"></span>Global-Rubric-Tabular <span class="method-sub">(Ours)</span></td>
+              <td class="num">360</td>
+              <td class="num best">0.928 / 0.495</td>
+              <td class="num best">0.964 / 0.685</td>
+              <td class="num best">0.974 / 0.841</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-footnote">
+        Appendix I (Table 22): 17,583 online job advertisements (4.9% fraudulent). All six gains over the expert ruleset are significant at <em>p</em> &lt; 0.001 (paired bootstrap).
+      </p>
     </div>
   </div>
 </section>
 
-<!-- ==================== BIBTEX ==================== -->
-<section class="section" id="citation">
+<!-- ==================== QUALITATIVE ==================== -->
+<section class="section" id="qualitative">
   <div class="container">
-    <h2>Citation</h2>
-    <p class="section-subtitle">If you find this work useful, please cite our paper:</p>
-    <div class="bibtex-block">
-      <button class="bibtex-copy-btn" onclick="(function(btn){
-        const code = btn.closest('.bibtex-block').querySelector('code').innerText;
-        navigator.clipboard.writeText(code).then(function(){
-          btn.textContent = 'Copied!';
-          setTimeout(function(){ btn.textContent = 'Copy'; }, 2000);
-        });
-      })(this)">Copy</button>
-      <pre><code>@article{demirel2026llms,
-  title={LLMs can construct powerful representations and streamline
-         sample-efficient supervised learning},
+    <div class="section-header">
+      <span class="eyebrow">Interpretability &amp; Auditing</span>
+      <h2>What Do Learned Rubrics Capture?</h2>
+      <p class="section-desc">
+        Global rubrics surface domain-grounded structure that clinicians and domain experts can directly inspect, audit for bias, and refine.
+      </p>
+    </div>
+
+    <div class="qual-grid">
+      <div class="qual-excerpt">
+        <div class="qual-head">
+          <span class="qual-badge">Section 6 &middot; Fig. 7</span>
+          <strong>Learned Global Rubric Excerpt: 1-Year Hypertension Prediction</strong>
+        </div>
+        <div class="qual-body">
+          <div class="qual-step">
+            <span class="qual-step-tag">Preparation</span>
+            <p>Defines explicit time windows—<strong>Very recent (&le;30d)</strong>, <strong>Recent (31&ndash;180d)</strong>, and <strong>Baseline (&gt;180d)</strong>—and normalizes units (BP in mmHg, weight converted to kg) to separate sustained risk from isolated spikes.</p>
+          </div>
+          <div class="qual-step">
+            <span class="qual-step-tag">Step 2 &middot; BP Phenotype</span>
+            <p>Extracts systolic/diastolic readings with timestamps and encounter context (office, inpatient, ED, home), computes window summary stats (mean, max, SD, recent slope), and maps to <strong>ACC/AHA clinical categories</strong>.</p>
+          </div>
+          <div class="qual-step">
+            <span class="qual-step-tag">Step 9 &middot; Domain Scorecard</span>
+            <p>Synthesizes presence, recency, and confidence across domains (BP phenotype, metabolic/vascular risk such as A1c, BMI, LDL, smoking) into compact high/moderate/minor risk feature counts.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qual-side">
+        <div class="insight-box">
+          <h4>Tabular Features Mirror Clinical Decision Trees</h4>
+          <p>
+            In our <strong>Hyponatremia</strong> case study (Appendix F), the ~200&ndash;250 tabular features generated automatically by <code>Global-Rubric-Tabular</code> mirror standard clinical workups: ruling out pseudohyponatremia via recent glucose/osmolality, checking urine sodium &amp; SIADH triggers, flagging thiazide diuretics and CKD/dialysis, and summarizing 90-day sodium trajectories.
+          </p>
+        </div>
+        <div class="insight-box">
+          <h4>Data Leakage &amp; Compression Checks</h4>
+          <p>
+            Likelihood-based membership probes on Qwen3-8B stay near chance on EHRSHOT files (<strong>0.57 / 0.52 AUROC</strong> vs. 1.00 on a public positive control; Appendix J). Meanwhile, rubrics compress noisy 5,980-token serializations down to <strong>853&ndash;1,283 tokens</strong> on average.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CITATION ==================== -->
+<section class="section section-alt" id="citation">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Citation</span>
+      <h2>Cite This Work</h2>
+      <p class="section-desc">Published at the 40th Conference on Neural Information Processing Systems (NeurIPS 2026).</p>
+    </div>
+
+    <div class="bibtex-card">
+      <button class="copy-btn" id="copy-bibtex" type="button">Copy BibTeX</button>
+      <pre><code id="bibtex-code">@inproceedings{demirel2026llms,
+  title={LLMs can construct powerful representations and streamline sample-efficient supervised learning},
   author={Demirel, Ilker and Shi, Lawrence and Hussain, Zeshan and Sontag, David},
-  journal={arXiv preprint arXiv:2603.11679},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
   year={2026}
 }</code></pre>
     </div>
@@ -352,10 +730,75 @@
 
 <!-- ==================== FOOTER ==================== -->
 <footer class="footer">
-  <div class="container">
-    <p class="footer-note">Demirel, Shi, Hussain, and Sontag.</p>
+  <div class="container footer-inner">
+    <p>Ilker Demirel, Lawrence Shi, Zeshan Hussain, and David Sontag &middot; NeurIPS 2026</p>
+    <div class="footer-links">
+      <a href="assets/LLM-rubric-representation-learning.pdf" target="_blank" rel="noopener">Paper PDF</a>
+      <a href="https://arxiv.org/abs/2603.11679" target="_blank" rel="noopener">arXiv</a>
+      <a href="https://github.com/demireal/LRRL" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  // Interactive tabs helper
+  function bindTabs(btnAttr, panelClass) {
+    const buttons = document.querySelectorAll('[' + btnAttr + ']');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const targetId = btn.getAttribute(btnAttr);
+        const group = btn.parentElement;
+        group.querySelectorAll('[' + btnAttr + ']').forEach(function (b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        document.querySelectorAll('.' + panelClass).forEach(function (p) {
+          p.classList.toggle('active', p.id === targetId);
+        });
+
+        // Show CI toggle only on the "All 10 Methods" sweep tab
+        if (btnAttr === 'data-fig-tab') {
+          var ciWrap = document.getElementById('ci-toggle-wrap');
+          if (ciWrap) {
+            ciWrap.style.visibility = targetId === 'fig-all' ? 'visible' : 'hidden';
+          }
+        }
+      });
+    });
+  }
+
+  bindTabs('data-fig-tab', 'fig-panel');
+  bindTabs('data-table-tab', 'table-panel');
+  bindTabs('data-prompt-tab', 'prompt-panel');
+
+  // 95% CI toggle on Figure 2
+  var ciCheckbox = document.getElementById('ci-checkbox');
+  var sweepImg = document.getElementById('sweep-all-img');
+  if (ciCheckbox && sweepImg) {
+    ciCheckbox.addEventListener('change', function () {
+      sweepImg.src = ciCheckbox.checked
+        ? 'assets/images/fig_sweep.png'
+        : 'assets/images/fig_sweep_no_ci.png';
+    });
+  }
+
+  // Copy BibTeX
+  var copyBtn = document.getElementById('copy-bibtex');
+  var bibCode = document.getElementById('bibtex-code');
+  if (copyBtn && bibCode) {
+    copyBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(bibCode.innerText).then(function () {
+        copyBtn.textContent = 'Copied!';
+        setTimeout(function () { copyBtn.textContent = 'Copy BibTeX'; }, 2000);
+      });
+    });
+  }
+})();
+</script>
 
 </body>
 </html>
