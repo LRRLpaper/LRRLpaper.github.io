@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=20261215b">
 </head>
 <body>
 
@@ -21,10 +21,11 @@
     </a>
     <div class="nav-links">
       <a href="#overview">Overview</a>
+      <a href="#citation" id="nav-cite-link">Cite</a>
+      <a href="#poster">Poster</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
       <a href="#qualitative">Qualitative</a>
-      <a href="#citation">Cite</a>
       <a href="assets/LLM-rubric-representation-learning.pdf" class="nav-pdf" target="_blank" rel="noopener">PDF</a>
     </div>
   </div>
@@ -57,6 +58,10 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         Paper (PDF)
       </a>
+      <a href="assets/neurips2026-poster.pdf" class="btn btn-secondary" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+        Poster (PDF)
+      </a>
       <a href="https://arxiv.org/abs/2603.11679" class="btn btn-secondary" target="_blank" rel="noopener">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         arXiv
@@ -65,16 +70,54 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
         Code
       </a>
-      <a href="#citation" class="btn btn-ghost">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11h-4a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h3a1 1 0 0 1 1 1v6c0 2.667 -1.333 4.333 -4 5"/><path d="M19 11h-4a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h3a1 1 0 0 1 1 1v6c0 2.667 -1.333 4.333 -4 5"/></svg>
-        BibTeX
-      </a>
     </div>
 
-    <div class="abstract-card">
-      <p>
-        Supervised learning over complex, heterogeneous data is often bottlenecked by input representation design. We introduce <strong>rubric representation learning</strong>: an agentic pipeline in which an LLM inspects a small, diverse subset of text-serialized examples in-context to synthesize a <em>global rubric</em>—a programmatic specification that standardizes raw inputs for downstream models—alongside <em>local rubrics</em>, task-conditioned summaries generated per example. Across 15 clinical tasks in <a href="https://som-shahlab.github.io/ehrshot-website/" target="_blank" rel="noopener">EHRSHOT</a>, rubric representations substantially outperform count-feature models, naive LLM baselines, and a clinical foundation model pretrained on 2.57M patients, while unlocking auditable, low-cost, and tabular deployment.
+    <!-- Top Citation Bar -->
+    <div class="citation-bar" id="citation">
+      <div class="citation-bar-row">
+        <div class="citation-bar-meta">
+          <span class="cite-badge">Cite</span>
+          <span class="cite-text">Demirel, Shi, Hussain, &amp; Sontag. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 2026.</span>
+        </div>
+        <div class="citation-bar-actions">
+          <button class="cite-btn cite-btn-toggle" id="toggle-bibtex" type="button" aria-expanded="false" aria-controls="bibtex-collapse">
+            <span>BibTeX</span>
+            <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <button class="cite-btn cite-btn-copy" id="copy-bibtex" type="button">Copy BibTeX</button>
+        </div>
+      </div>
+      <div class="bibtex-collapse" id="bibtex-collapse" hidden>
+        <pre><code id="bibtex-code">@inproceedings{demirel2026llms,
+  title={LLMs can construct powerful representations and streamline sample-efficient supervised learning},
+  author={Demirel, Ilker and Shi, Lawrence and Hussain, Zeshan and Sontag, David},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2026}
+}</code></pre>
+      </div>
+    </div>
+
+    <!-- Big-Font TL;DR + Poster Punchlines -->
+    <div class="tldr-block">
+      <div class="tldr-eyebrow">TL;DR</div>
+      <p class="tldr-headline">
+        We use LLMs to synthesize structured <strong>rubrics</strong> from just 40 labeled examples, transforming raw, noisy text serializations into unified, signal-dense representations for sample-efficient supervised learning—auditable, tabular-ready, and deployable at zero per-example LLM cost.
       </p>
+
+      <div class="punchlines-grid">
+        <div class="punchline punchline-pink">
+          <span class="punchline-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+          <p>LLM agents can construct rich unified textual input representations at scale and low cost</p>
+        </div>
+        <div class="punchline punchline-blue">
+          <span class="punchline-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </span>
+          <p>Beat traditional baselines and a medical foundation model <span class="punchline-accent">&gt;10%</span> in AUROC and AUPRC</p>
+        </div>
+      </div>
     </div>
 
     <div class="stats-strip">
@@ -89,7 +132,7 @@
         <div class="stat-sub">Local-Rubric &amp; Global-Rubric</div>
       </div>
       <div class="stat-item">
-        <div class="stat-value">&Oscr;(1) LLM Cost</div>
+        <div class="stat-value"><span class="math-cal">O</span>(1) LLM Cost</div>
         <div class="stat-label">Deterministic CPU Deployment</div>
         <div class="stat-sub">Auto parser &amp; XGBoost tabularization</div>
       </div>
@@ -103,11 +146,31 @@
     <figure class="figure-card hero-figure">
       <img src="assets/images/fig_sweep_core.png" alt="Sample-efficiency curves averaged over 15 EHRSHOT tasks comparing Local-Rubric and Global-Rubric against CLMBR-T, NaiveText, Count-GBM, and zero-shot CoT baselines">
       <figcaption>
-        <strong>Figure 1. Sample-efficiency across 15 EHRSHOT clinical prediction tasks.</strong> Macro-averaged AUROC and AUPRC swept over per-class training-set size <em>n</em> (with 95% bootstrap CIs). Rubric representations outperform naive text serialization (NaiveText), a clinical foundation model pretrained on 2.57M patients (CLMBR-T), Count-GBM, and zero-shot chain-of-thought prompting across all sample sizes.
+        <strong>Figure 1. Sample-efficiency across 15 EHRSHOT clinical prediction tasks.</strong> Macro-averaged AUROC and AUPRC swept over per-class training-set size <em>n</em> (with 95% bootstrap CIs) on the <a href="https://som-shahlab.github.io/ehrshot-website/" target="_blank" rel="noopener">EHRSHOT benchmark</a>. Rubric representations outperform naive text serialization (NaiveText), a clinical foundation model pretrained on 2.57M patients (CLMBR-T), Count-GBM, and zero-shot chain-of-thought prompting across all sample sizes.
       </figcaption>
     </figure>
   </div>
 </header>
+
+<!-- ==================== POSTER ==================== -->
+<section class="section section-alt" id="poster">
+  <div class="container">
+    <div class="poster-header">
+      <div>
+        <span class="eyebrow">Visual Overview</span>
+        <h2>NeurIPS 2026 Poster</h2>
+      </div>
+      <a href="assets/neurips2026-poster.pdf" class="btn btn-secondary" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Open Full-Res Poster (PDF)
+      </a>
+    </div>
+
+    <a href="assets/neurips2026-poster.pdf" class="poster-frame" target="_blank" rel="noopener" title="Open full-resolution NeurIPS 2026 poster PDF">
+      <img src="assets/images/neurips2026-poster.png" alt="NeurIPS 2026 poster for LLMs can construct powerful representations and streamline sample-efficient supervised learning">
+    </a>
+  </div>
+</section>
 
 <!-- ==================== METHOD ==================== -->
 <section class="section" id="method">
@@ -116,7 +179,7 @@
       <span class="eyebrow">Methodology</span>
       <h2>Rubric Representation Learning</h2>
       <p class="section-desc">
-        Given a naive text serialization <code>x<sup>text</sup> = s(x)</code>, an LLM constructs a task-aligned transformation <code>&Rscr;: x<sup>text</sup> &rarr; x<sup>rubric</sup></code> prior to downstream learning—decoupling evidence organization in language space from label calibration in lightweight classifiers.
+        Given a naive text serialization <code>x<sup>text</sup> = s(x)</code>, an LLM constructs a task-aligned transformation <code><span class="math-cal">R</span>: x<sup>text</sup> &rarr; x<sup>rubric</sup></code> prior to downstream learning—decoupling evidence organization in language space from label calibration in lightweight classifiers.
       </p>
     </div>
 
@@ -177,7 +240,7 @@
           </div>
           <div class="step-arrow" aria-hidden="true">&rarr;</div>
           <div class="step-card step-accent">
-            <div class="step-top"><span class="step-badge">C</span><strong>Task-Specific Rubric &Rscr;</strong></div>
+            <div class="step-top"><span class="step-badge">C</span><strong>Task-Specific Rubric <span class="math-cal">R</span></strong></div>
             <p>Outputs a self-contained, auditable schema (demographics, vitals, trends, comorbidities, missingness rules).</p>
           </div>
         </div>
@@ -192,10 +255,10 @@
         <div class="stage-grid stage-grid-deploy">
           <div class="step-card">
             <div class="step-top"><span class="step-badge badge-muted">D</span><strong>LLM Application</strong></div>
-            <p><code>Global-Rubric</code>: GPT5-Mini populates &Rscr; per example &rarr; frozen text embeddings + L2 logistic regression.</p>
+            <p><code>Global-Rubric</code>: GPT5-Mini populates <span class="math-cal">R</span> per example &rarr; frozen text embeddings + L2 logistic regression.</p>
           </div>
           <div class="step-card">
-            <div class="step-top"><span class="step-badge badge-muted">E</span><strong>Parser Script (&Oscr;(1) LLM)</strong></div>
+            <div class="step-top"><span class="step-badge badge-muted">E</span><strong>Parser Script (<span class="math-cal">O</span>(1) LLM)</strong></div>
             <p><code>Global-Rubric-Auto</code>: GPT-5.2 writes a deterministic Python/regex parser from 40 paired examples; runs on CPU.</p>
           </div>
           <div class="step-card">
@@ -261,16 +324,19 @@
       </div>
     </div>
 
-    <!-- Collapsible Prompts Drawer (keeps page streamlined) -->
-    <details class="prompt-drawer">
-      <summary>
+    <!-- Collapsible Prompts Drawer (button-based for identical Chrome & Safari rendering) -->
+    <div class="prompt-drawer" id="prompt-drawer">
+      <button class="drawer-trigger" id="drawer-trigger" type="button" aria-expanded="false" aria-controls="drawer-content">
         <span class="drawer-title">Inspect Core Prompts (Global Synthesis &amp; Local Rubric Ablations)</span>
-        <span class="drawer-hint">Expand</span>
-      </summary>
-      <div class="drawer-content">
+        <span class="drawer-hint">
+          <span id="drawer-hint-label">Expand</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+      </button>
+      <div class="drawer-content" id="drawer-content" hidden>
         <div class="sub-tabs" role="tablist" aria-label="Prompt templates">
-          <button class="sub-tab active" data-prompt-tab="global-prompt" role="tab" aria-selected="true">Global Synthesis (Panel B)</button>
-          <button class="sub-tab" data-prompt-tab="local-prompt" role="tab" aria-selected="false">Local Rubric &amp; Ablations (Fig. 4)</button>
+          <button class="sub-tab active" data-prompt-tab="global-prompt" type="button" role="tab" aria-selected="true">Global Synthesis (Panel B)</button>
+          <button class="sub-tab" data-prompt-tab="local-prompt" type="button" role="tab" aria-selected="false">Local Rubric &amp; Ablations (Fig. 4)</button>
         </div>
 
         <div class="prompt-panel active" id="global-prompt">
@@ -316,7 +382,7 @@ Output ONLY the self-contained rubric template. No preamble, no explanation.</pr
           </div>
         </div>
       </div>
-    </details>
+    </div>
   </div>
 </section>
 
@@ -339,7 +405,7 @@ Output ONLY the self-contained rubric template. No preamble, no explanation.</pr
       </div>
       <div class="finding-card">
         <h4>2. Standardization matches at scale &amp; cuts cost</h4>
-        <p>By <em>n</em>=All, <strong>Global-Rubric</strong> closes the gap and leads overall AUPRC (0.459). <strong>Global-Rubric-Auto</strong> retains nearly all performance at &Oscr;(1) LLM cost, while <strong>Global-Rubric-Tabular</strong> leads all methods on lab tasks (0.804 AUROC / 0.783 AUPRC).</p>
+        <p>By <em>n</em>=All, <strong>Global-Rubric</strong> closes the gap and leads overall AUPRC (0.459). <strong>Global-Rubric-Auto</strong> retains nearly all performance at <span class="math-cal">O</span>(1) LLM cost, while <strong>Global-Rubric-Tabular</strong> leads all methods on lab tasks (0.804 AUROC / 0.783 AUPRC).</p>
       </div>
       <div class="finding-card">
         <h4>3. Robust across backbones &amp; domains</h4>
@@ -351,10 +417,10 @@ Output ONLY the self-contained rubric template. No preamble, no explanation.</pr
     <div class="viewer-shell">
       <div class="viewer-toolbar">
         <div class="tab-group" role="tablist" aria-label="Result figures">
-          <button class="tab-btn active" data-fig-tab="fig-all" role="tab" aria-selected="true">All 10 Methods</button>
-          <button class="tab-btn" data-fig-tab="fig-groups" role="tab" aria-selected="false">By Task Category</button>
-          <button class="tab-btn" data-fig-tab="fig-pertask-all" role="tab" aria-selected="false">Per-Task (<em>n</em>=All)</button>
-          <button class="tab-btn" data-fig-tab="fig-pertask-10" role="tab" aria-selected="false">Per-Task (<em>n</em>=10)</button>
+          <button class="tab-btn active" data-fig-tab="fig-all" type="button" role="tab" aria-selected="true">All 10 Methods</button>
+          <button class="tab-btn" data-fig-tab="fig-groups" type="button" role="tab" aria-selected="false">By Task Category</button>
+          <button class="tab-btn" data-fig-tab="fig-pertask-all" type="button" role="tab" aria-selected="false">Per-Task (<em>n</em>=All)</button>
+          <button class="tab-btn" data-fig-tab="fig-pertask-10" type="button" role="tab" aria-selected="false">Per-Task (<em>n</em>=10)</button>
         </div>
         <label class="ci-toggle" id="ci-toggle-wrap">
           <input type="checkbox" id="ci-checkbox">
@@ -383,11 +449,11 @@ Output ONLY the self-contained rubric template. No preamble, no explanation.</pr
       <div class="fig-panel" id="fig-pertask-all">
         <div class="figure-pair">
           <figure class="figure-card figure-flat">
-            <img src="assets/images/fig_bar_per_task_auroc_nAll.png" alt="Per-task AUROC across all 15 EHRSHOT tasks at n=All" loading="lazy">
+            <img src="assets/images/fig_bar_per_task_auroc_nAll.png" alt="Per-task AUROC across all 15 EHRSHOT tasks at n=All">
             <figcaption><strong>Per-task AUROC (<em>n</em>=All).</strong> 95% bootstrap confidence intervals.</figcaption>
           </figure>
           <figure class="figure-card figure-flat">
-            <img src="assets/images/fig_bar_per_task_auprc_nAll.png" alt="Per-task AUPRC across all 15 EHRSHOT tasks at n=All" loading="lazy">
+            <img src="assets/images/fig_bar_per_task_auprc_nAll.png" alt="Per-task AUPRC across all 15 EHRSHOT tasks at n=All">
             <figcaption><strong>Per-task AUPRC (<em>n</em>=All).</strong> 95% bootstrap confidence intervals.</figcaption>
           </figure>
         </div>
@@ -396,11 +462,11 @@ Output ONLY the self-contained rubric template. No preamble, no explanation.</pr
       <div class="fig-panel" id="fig-pertask-10">
         <div class="figure-pair">
           <figure class="figure-card figure-flat">
-            <img src="assets/images/fig_bar_per_task_auroc_n10.png" alt="Per-task AUROC across all 15 EHRSHOT tasks at n=10" loading="lazy">
+            <img src="assets/images/fig_bar_per_task_auroc_n10.png" alt="Per-task AUROC across all 15 EHRSHOT tasks at n=10">
             <figcaption><strong>Per-task AUROC (<em>n</em>=10 per class).</strong> 95% bootstrap confidence intervals.</figcaption>
           </figure>
           <figure class="figure-card figure-flat">
-            <img src="assets/images/fig_bar_per_task_auprc_n10.png" alt="Per-task AUPRC across all 15 EHRSHOT tasks at n=10" loading="lazy">
+            <img src="assets/images/fig_bar_per_task_auprc_n10.png" alt="Per-task AUPRC across all 15 EHRSHOT tasks at n=10">
             <figcaption><strong>Per-task AUPRC (<em>n</em>=10 per class).</strong> 95% bootstrap confidence intervals.</figcaption>
           </figure>
         </div>
@@ -411,9 +477,9 @@ Output ONLY the self-contained rubric template. No preamble, no explanation.</pr
     <div class="block-heading">
       <h3>Numerical Summary</h3>
       <div class="tab-group tab-group-sm" role="tablist" aria-label="Result tables">
-        <button class="tab-btn active" data-table-tab="tbl-overall" role="tab" aria-selected="true">EHRSHOT Overall</button>
-        <button class="tab-btn" data-table-tab="tbl-groups" role="tab" aria-selected="false">By Category (<em>n</em>=All)</button>
-        <button class="tab-btn" data-table-tab="tbl-emscad" role="tab" aria-selected="false">EMSCAD Fraud (Non-Medical)</button>
+        <button class="tab-btn active" data-table-tab="tbl-overall" type="button" role="tab" aria-selected="true">EHRSHOT Overall</button>
+        <button class="tab-btn" data-table-tab="tbl-groups" type="button" role="tab" aria-selected="false">By Category (<em>n</em>=All)</button>
+        <button class="tab-btn" data-table-tab="tbl-emscad" type="button" role="tab" aria-selected="false">EMSCAD Fraud (Non-Medical)</button>
       </div>
     </div>
 
@@ -478,7 +544,7 @@ Output ONLY the self-contained rubric template. No preamble, no explanation.</pr
             <tr class="group-row"><td colspan="6">Local Rubrics (Ours)</td></tr>
             <tr class="row-highlight">
               <td><span class="dot-local"></span>Local-Rubric</td>
-              <td><span class="cost-pill">&Oscr;(<em>N</em>) calls</span></td>
+              <td><span class="cost-pill"><span class="math-cal">O</span>(<em>N</em>) calls</span></td>
               <td class="num best">0.701</td>
               <td class="num best">0.382</td>
               <td class="num best">0.772</td>
@@ -486,7 +552,7 @@ Output ONLY the self-contained rubric template. No preamble, no explanation.</pr
             </tr>
             <tr>
               <td><span class="dot-local"></span>Local-Rubric-NoInterp</td>
-              <td><span class="cost-pill">&Oscr;(<em>N</em>) calls</span></td>
+              <td><span class="cost-pill"><span class="math-cal">O</span>(<em>N</em>) calls</span></td>
               <td class="num">0.687</td>
               <td class="num">0.371</td>
               <td class="num">0.770</td>
@@ -494,7 +560,7 @@ Output ONLY the self-contained rubric template. No preamble, no explanation.</pr
             </tr>
             <tr>
               <td><span class="dot-local"></span>Local-Rubric-Basic</td>
-              <td><span class="cost-pill">&Oscr;(<em>N</em>) calls</span></td>
+              <td><span class="cost-pill"><span class="math-cal">O</span>(<em>N</em>) calls</span></td>
               <td class="num">0.662</td>
               <td class="num">0.345</td>
               <td class="num">0.737</td>
@@ -504,7 +570,7 @@ Output ONLY the self-contained rubric template. No preamble, no explanation.</pr
             <tr class="group-row"><td colspan="6">Global Rubrics (Ours)</td></tr>
             <tr class="row-highlight">
               <td><span class="dot-global"></span>Global-Rubric</td>
-              <td><span class="cost-pill">&Oscr;(<em>N</em>) calls</span></td>
+              <td><span class="cost-pill"><span class="math-cal">O</span>(<em>N</em>) calls</span></td>
               <td class="num">0.649</td>
               <td class="num">0.345</td>
               <td class="num">0.763</td>
@@ -512,7 +578,7 @@ Output ONLY the self-contained rubric template. No preamble, no explanation.</pr
             </tr>
             <tr>
               <td><span class="dot-global"></span>Global-Rubric-Auto <span class="method-sub">(deterministic parser)</span></td>
-              <td><span class="cost-pill cost-free">&Oscr;(1) &middot; CPU</span></td>
+              <td><span class="cost-pill cost-free"><span class="math-cal">O</span>(1) &middot; CPU</span></td>
               <td class="num">0.652</td>
               <td class="num">0.341</td>
               <td class="num">0.756</td>
@@ -520,7 +586,7 @@ Output ONLY the self-contained rubric template. No preamble, no explanation.</pr
             </tr>
             <tr>
               <td><span class="dot-global"></span>Global-Rubric-Tabular <span class="method-sub">(XGBoost)</span></td>
-              <td><span class="cost-pill cost-free">&Oscr;(1) &middot; CPU</span></td>
+              <td><span class="cost-pill cost-free"><span class="math-cal">O</span>(1) &middot; CPU</span></td>
               <td class="num">0.616</td>
               <td class="num">0.303</td>
               <td class="num">0.752</td>
@@ -528,7 +594,7 @@ Output ONLY the self-contained rubric template. No preamble, no explanation.</pr
             </tr>
             <tr>
               <td><span class="dot-global"></span>Global-Rubric-Blind <span class="method-sub">(no cohort data)</span></td>
-              <td><span class="cost-pill">&Oscr;(<em>N</em>) calls</span></td>
+              <td><span class="cost-pill"><span class="math-cal">O</span>(<em>N</em>) calls</span></td>
               <td class="num">0.632</td>
               <td class="num">0.333</td>
               <td class="num">0.751</td>
@@ -707,33 +773,14 @@ Output ONLY the self-contained rubric template. No preamble, no explanation.</pr
   </div>
 </section>
 
-<!-- ==================== CITATION ==================== -->
-<section class="section section-alt" id="citation">
-  <div class="container">
-    <div class="section-header">
-      <span class="eyebrow">Citation</span>
-      <h2>Cite This Work</h2>
-      <p class="section-desc">Published at the 40th Conference on Neural Information Processing Systems (NeurIPS 2026).</p>
-    </div>
-
-    <div class="bibtex-card">
-      <button class="copy-btn" id="copy-bibtex" type="button">Copy BibTeX</button>
-      <pre><code id="bibtex-code">@inproceedings{demirel2026llms,
-  title={LLMs can construct powerful representations and streamline sample-efficient supervised learning},
-  author={Demirel, Ilker and Shi, Lawrence and Hussain, Zeshan and Sontag, David},
-  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
-  year={2026}
-}</code></pre>
-    </div>
-  </div>
-</section>
-
 <!-- ==================== FOOTER ==================== -->
 <footer class="footer">
   <div class="container footer-inner">
     <p>Ilker Demirel, Lawrence Shi, Zeshan Hussain, and David Sontag &middot; NeurIPS 2026</p>
     <div class="footer-links">
+      <a href="#citation" id="footer-cite-link">Cite</a>
       <a href="assets/LLM-rubric-representation-learning.pdf" target="_blank" rel="noopener">Paper PDF</a>
+      <a href="assets/neurips2026-poster.pdf" target="_blank" rel="noopener">Poster PDF</a>
       <a href="https://arxiv.org/abs/2603.11679" target="_blank" rel="noopener">arXiv</a>
       <a href="https://github.com/demireal/LRRL" target="_blank" rel="noopener">GitHub</a>
     </div>
@@ -744,11 +791,11 @@ Output ONLY the self-contained rubric template. No preamble, no explanation.</pr
 (function () {
   // Interactive tabs helper
   function bindTabs(btnAttr, panelClass) {
-    const buttons = document.querySelectorAll('[' + btnAttr + ']');
+    var buttons = document.querySelectorAll('[' + btnAttr + ']');
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        const targetId = btn.getAttribute(btnAttr);
-        const group = btn.parentElement;
+        var targetId = btn.getAttribute(btnAttr);
+        var group = btn.parentElement;
         group.querySelectorAll('[' + btnAttr + ']').forEach(function (b) {
           b.classList.remove('active');
           b.setAttribute('aria-selected', 'false');
@@ -760,7 +807,6 @@ Output ONLY the self-contained rubric template. No preamble, no explanation.</pr
           p.classList.toggle('active', p.id === targetId);
         });
 
-        // Show CI toggle only on the "All 10 Methods" sweep tab
         if (btnAttr === 'data-fig-tab') {
           var ciWrap = document.getElementById('ci-toggle-wrap');
           if (ciWrap) {
@@ -786,15 +832,76 @@ Output ONLY the self-contained rubric template. No preamble, no explanation.</pr
     });
   }
 
-  // Copy BibTeX
+  // Top Citation Bar toggle
+  var toggleBibBtn = document.getElementById('toggle-bibtex');
+  var bibCollapse = document.getElementById('bibtex-collapse');
+  function setBibOpen(open) {
+    if (!toggleBibBtn || !bibCollapse) return;
+    toggleBibBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggleBibBtn.classList.toggle('open', open);
+    bibCollapse.hidden = !open;
+  }
+  if (toggleBibBtn && bibCollapse) {
+    toggleBibBtn.addEventListener('click', function () {
+      setBibOpen(bibCollapse.hidden);
+    });
+  }
+  ['nav-cite-link', 'footer-cite-link'].forEach(function (id) {
+    var link = document.getElementById(id);
+    if (link) {
+      link.addEventListener('click', function () {
+        setBibOpen(true);
+      });
+    }
+  });
+
+  // Safari-safe clipboard copy
+  function copyText(text, onDone) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onDone, function () {
+        fallbackCopy(text, onDone);
+      });
+    } else {
+      fallbackCopy(text, onDone);
+    }
+  }
+  function fallbackCopy(text, onDone) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    onDone();
+  }
+
   var copyBtn = document.getElementById('copy-bibtex');
   var bibCode = document.getElementById('bibtex-code');
   if (copyBtn && bibCode) {
     copyBtn.addEventListener('click', function () {
-      navigator.clipboard.writeText(bibCode.innerText).then(function () {
+      copyText(bibCode.textContent, function () {
         copyBtn.textContent = 'Copied!';
         setTimeout(function () { copyBtn.textContent = 'Copy BibTeX'; }, 2000);
       });
+    });
+  }
+
+  // Prompt Drawer toggle
+  var drawerTrigger = document.getElementById('drawer-trigger');
+  var drawerContent = document.getElementById('drawer-content');
+  var drawerHintLabel = document.getElementById('drawer-hint-label');
+  if (drawerTrigger && drawerContent) {
+    drawerTrigger.addEventListener('click', function () {
+      var open = drawerContent.hidden;
+      drawerContent.hidden = !open;
+      drawerTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      drawerTrigger.classList.toggle('open', open);
+      if (drawerHintLabel) {
+        drawerHintLabel.textContent = open ? 'Collapse' : 'Expand';
+      }
     });
   }
 })();
